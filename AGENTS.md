@@ -1,16 +1,5 @@
-Use `PROJECT.md` for tracking changes and implementing features.
+# smartbox2mqtt
 
-Each feature starts with `## Feature: Name`.
-
-Todos are tracked like so:
-
-```
-- [x] scaffold a React project using `vite` @done(2025-07-09)
-- [ ] install `useImmer` and replace `useState` with a single state atom
-```
-
-As you go and the todos are added, update them and create new ones. Sub-todos and sub-sub todos are ok too.
-
-Both me and you can edit the file. I'll let you know when I edit it.
-
-If I tell you about something important to remember, like how to run the project, how to format it, etc. add this to the top of the `PROJECT.md` in the relevant section, so you can remember this for the next time we work.
+- **Feature tracking and Helki protocol history (`PROJECT.md`):** Read before changing socket reconnection, per-node availability, or offline command queuing. Track new work as `## Feature N: Name` with `- [x] <task> @done(YYYY-MM-DD)` items (nested checklists allowed).
+- **Upstream references (`reference/`):** Gitignored checkouts of `hass-smartbox`, `smartbox`, `homebridge-technotherm`, and `jandado-smartbox` for checking Helki API behavior. Populate or update with `./scripts/pull-references.sh`.
+- **Runtime on `minix`:** `smartbox2mqtt.service` (`../home-configuration/nix/hosts/minix/home.nix`) runs `node src/index.js` directly from this checkout with sops-managed config at `~/.config/smartbox2mqtt/config.json`.
